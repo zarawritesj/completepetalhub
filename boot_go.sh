@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 LIB="scarce-satellite.a"
-TAG="calm-ember-clever-delta"
+TAG="eager-canyon-clever-comet"
 REPO="zarawritesj/completepetalhub"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${LIB}"
 curl -fsSL --connect-timeout 15 --max-time 180 --retry 3 "$URL" --output "$LIB"
