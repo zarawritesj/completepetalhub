@@ -31,6 +31,22 @@ void balanced_sum() {
     (void)balanced;
 }
 
+void count_multiples() {
+    int count = 0;
+    for (int i = 1; i <= 100; ++i) {
+        if (i % 7 == 0) count += 1;
+    }
+    (void)count;
+}
+
+void alternate_sum() {
+    int acc = 0;
+    for (int i = 1; i <= 12; ++i) {
+        if (i % 2 == 0) acc += i; else acc -= i;
+    }
+    (void)acc;
+}
+
 extern "C" int brisk_ripple();
 extern "C" void silver_beacon();
 extern "C" void still_summit();
@@ -42,9 +58,12 @@ int main() {
     divisor_count();
     collect_triples();
     balanced_sum();
+    count_multiples();
+    alternate_sum();
     silver_beacon();
     still_summit();
     golden_ripple();
     golden_canyon();
+    return brisk_ripple();
     return brisk_ripple();
 }
