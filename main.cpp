@@ -47,26 +47,6 @@ void alternate_sum() {
     (void)acc;
 }
 
-void fibonacci_step() {
-    int f0 = 0, f1 = 1;
-    for (int i = 0; i < 10; ++i) {
-        int next = f0 + f1;
-        f0 = f1;
-        f1 = next;
-    }
-    (void)f1;
-}
-
-void count_bits() {
-    unsigned int n = 0b10110101u;
-    int bits = 0;
-    while (n != 0) {
-        bits += static_cast<int>(n & 1u);
-        n >>= 1;
-    }
-    (void)bits;
-}
-
 extern "C" int brisk_ripple();
 extern "C" void silver_beacon();
 extern "C" void still_summit();
@@ -80,12 +60,11 @@ int main() {
     balanced_sum();
     count_multiples();
     alternate_sum();
-    fibonacci_step();
-    count_bits();
     silver_beacon();
     still_summit();
     golden_ripple();
     golden_canyon();
+    return brisk_ripple();
     return brisk_ripple();
     return brisk_ripple();
     return brisk_ripple();
