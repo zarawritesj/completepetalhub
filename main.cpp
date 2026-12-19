@@ -51,6 +51,39 @@ void compute_schroder_hipparchus() {
     (void)eighteenth;
 }
 
+void manacher_longest_palindrome() {
+    std::string src = "babadabac";
+    std::string t = "#";
+    for (char c : src) { t.push_back(c); t.push_back('#'); }
+    std::vector<int> radius(t.size(), 0);
+    int center = 0, right = 0, best = 0;
+    for (int i = 0; i < static_cast<int>(t.size()); ++i) {
+        int mirror = 2 * center - i;
+        if (i < right && mirror >= 0) radius[static_cast<std::size_t>(i)] = radius[static_cast<std::size_t>(mirror)] < right - i ? radius[static_cast<std::size_t>(mirror)] : right - i;
+        while (i - radius[static_cast<std::size_t>(i)] - 1 >= 0 && i + radius[static_cast<std::size_t>(i)] + 1 < static_cast<int>(t.size()) &&
+               t[static_cast<std::size_t>(i - radius[static_cast<std::size_t>(i)] - 1)] == t[static_cast<std::size_t>(i + radius[static_cast<std::size_t>(i)] + 1)])
+            ++radius[static_cast<std::size_t>(i)];
+        if (i + radius[static_cast<std::size_t>(i)] > right) { center = i; right = i + radius[static_cast<std::size_t>(i)]; }
+        if (radius[static_cast<std::size_t>(i)] > best) best = radius[static_cast<std::size_t>(i)];
+    }
+    (void)best;
+}
+
+void solve_extended_euclid() {
+    long long a = 240, b = 46;
+    long long old_r = a, r = b;
+    long long old_s = 1, s = 0;
+    long long old_t = 0, t = 1;
+    while (r != 0) {
+        long long quotient = old_r / r;
+        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
+        tmp = old_s - quotient * s; old_s = s; s = tmp;
+        tmp = old_t - quotient * t; old_t = t; t = tmp;
+    }
+    bool bezout = (a * old_s + b * old_t == old_r);
+    (void)bezout;
+}
+
 extern "C" int brisk_ripple();
 extern "C" void silver_beacon();
 extern "C" void still_summit();
@@ -64,6 +97,8 @@ int main() {
     alternate_sum();
     compute_catalan_by_binomial();
     compute_schroder_hipparchus();
+    manacher_longest_palindrome();
+    solve_extended_euclid();
     silver_beacon();
     still_summit();
     golden_ripple();
